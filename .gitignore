@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Generated data (regenerate with: python data/generate_dataset.py)
+data/queries.csv
+data/queries.db
+data/queries.db-wal
+data/queries.db-shm
+data/batch.wal
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Playwright scratch
+.playwright-mcp/
+
+# Generated report artifacts + their generator scripts (not uploaded;
+# regenerate locally with the tooling in requirements-docs.txt)
+docs/*.pdf
+docs/*.docx
+scripts/generate_report.py
+scripts/generate_pdf_report.py

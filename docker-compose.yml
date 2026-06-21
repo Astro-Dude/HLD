@@ -1,0 +1,24 @@
+# Run the search typeahead system with:  docker compose up --build
+# Then open http://localhost:8000  (override the host port with PORT=8080 ...).
+services:
+  web:
+    build: .
+    image: search-typeahead
+    container_name: search-typeahead
+    ports:
+      # host:container — host port is overridable since 8000 may be in use.
+      - "${PORT:-8000}:8000"
+    volumes:
+      # persist the generated dataset + SQLite DB across restarts
+      - typeahead-data:/app/data
+    environment:
+      # tune the system without rebuilding (see backend/config.py)
+      CACHE_NODES: "4"
+      CACHE_TTL_SECONDS: "30"
+      BATCH_SIZE: "200"
+      BATCH_FLUSH_INTERVAL: "2.0"
+      RECENCY_HALF_LIFE: "300"
+    restart: unless-stopped
+
+volumes:
+  typeahead-data:

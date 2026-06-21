@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Typeahead</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>Search Typeahead<span class="cursor">_</span></h1>
+      <p class="sub">distributed-cache prefix suggestions &nbsp;·&nbsp; trending &nbsp;·&nbsp; batched writes</p>
+    </header>
+
+    <section class="search-card">
+      <div class="mode-row">
+        <span class="mode-label">Ranking</span>
+        <div class="toggle" role="tablist" aria-label="ranking mode">
+          <button id="mode-basic" class="toggle-btn active" role="tab" aria-selected="true">Basic (by count)</button>
+          <button id="mode-enhanced" class="toggle-btn" role="tab" aria-selected="false">Enhanced (recency-aware)</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search-input" type="text" autocomplete="off" spellcheck="false"
+               placeholder="Search for anything…" aria-label="search"
+               role="combobox" aria-expanded="false" aria-controls="suggestions" />
+        <span id="spinner" class="spinner hidden" aria-hidden="true"></span>
+        <button id="search-btn" class="search-btn">Search</button>
+      </div>
+
+      <ul id="suggestions" class="suggestions hidden" role="listbox"></ul>
+      <p id="meta" class="meta"></p>
+    </section>
+
+    <section id="result" class="result hidden" aria-live="polite"></section>
+    <section id="error" class="error hidden" role="alert"></section>
+
+    <section class="trending-card">
+      <div class="trending-head">
+        <h2>Trending now</h2>
+        <button id="refresh-trending" class="ghost-btn" title="Refresh">&#8635;</button>
+      </div>
+      <ol id="trending-list" class="trending-list"></ol>
+      <p class="hint">Trending uses time-decayed recent search activity. Submit a few searches and watch it react.</p>
+    </section>
+
+    <footer class="foot">
+      <a href="/docs" target="_blank">API docs</a>
+      <span>·</span>
+      <a href="/stats" target="_blank">Live stats</a>
+      <span>·</span>
+      <span id="stat-line">—</span>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

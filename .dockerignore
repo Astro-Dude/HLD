@@ -1,0 +1,25 @@
+# keep the build context small + reproducible
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+
+# generated at runtime inside the container
+data/queries.csv
+data/queries.db
+data/queries.db-wal
+data/queries.db-shm
+data/batch.wal
+
+# not needed in the runtime image
+docs/
+scripts/
+*.docx
+requirements-docs.txt
+.playwright-mcp/
+scratch*
+.DS_Store
+.idea/
+.vscode/
